@@ -1,0 +1,237 @@
+{
+ "summary": {
+  "model": "qwen2.5-coder-7b-instruct-q4_k_m",
+  "passed": 19,
+  "total": 22,
+  "by_level": {
+   "easy": "6/7",
+   "medium": "7/8",
+   "hard": "6/7"
+  },
+  "median_seconds": 1.0,
+  "wall_seconds": 21.5,
+  "fixed_by_retry": 0
+ },
+ "results": [
+  {
+   "id": 101,
+   "level": "easy",
+   "ok": false,
+   "q": "how many products do we sell?",
+   "sql": "SELECT COUNT(DISTINCT product_id) AS product_count FROM orders",
+   "error": null,
+   "seconds": 1.2,
+   "attempts": 1
+  },
+  {
+   "id": 102,
+   "level": "easy",
+   "ok": true,
+   "q": "How many orders were paid by UPI?",
+   "sql": "SELECT COUNT(*) AS order_count FROM orders WHERE payment_mode = 'UPI'",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1
+  },
+  {
+   "id": 103,
+   "level": "easy",
+   "ok": true,
+   "q": "What's the cheapest product?",
+   "sql": "SELECT product_name, unit_price AS cheapest_price\nFROM products\nORDER BY unit_price ASC\nLIMIT 1",
+   "error": null,
+   "seconds": 0.6,
+   "attempts": 1
+  },
+  {
+   "id": 104,
+   "level": "easy",
+   "ok": true,
+   "q": "How many customers signed up in 2025?",
+   "sql": "SELECT COUNT(*) AS customer_count FROM customers WHERE strftime('%Y', signup_date) = '2025'",
+   "error": null,
+   "seconds": 0.6,
+   "attempts": 1
+  },
+  {
+   "id": 105,
+   "level": "easy",
+   "ok": true,
+   "q": "Customers per state",
+   "sql": "SELECT state, COUNT(*) AS customer_count\nFROM customers\nGROUP BY state",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1
+  },
+  {
+   "id": 106,
+   "level": "easy",
+   "ok": true,
+   "q": "Total salary bill for all employees",
+   "sql": "SELECT SUM(salary) AS total_salary_bill FROM employees",
+   "error": null,
+   "seconds": 0.4,
+   "attempts": 1
+  },
+  {
+   "id": 107,
+   "level": "easy",
+   "ok": true,
+   "q": "How many orders had a 20% discount?",
+   "sql": "SELECT COUNT(*) AS order_count FROM orders WHERE discount_pct = 20",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1
+  },
+  {
+   "id": 108,
+   "level": "medium",
+   "ok": true,
+   "q": "Which payment mode is used most often?",
+   "sql": "SELECT payment_mode, COUNT(*) AS order_count\nFROM orders\nGROUP BY payment_mode\nORDER BY order_count DESC\nLIMIT 1",
+   "error": null,
+   "seconds": 0.7,
+   "attempts": 1
+  },
+  {
+   "id": 109,
+   "level": "medium",
+   "ok": true,
+   "q": "Average unit price per category, rounded to 2 decimals",
+   "sql": "SELECT category, ROUND(AVG(unit_price), 2) AS avg_unit_price\nFROM products\nGROUP BY category",
+   "error": null,
+   "seconds": 0.7,
+   "attempts": 1
+  },
+  {
+   "id": 110,
+   "level": "medium",
+   "ok": true,
+   "q": "Which 3 cities bought the most units?",
+   "sql": "SELECT c.city, SUM(o.quantity) AS total_units\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nGROUP BY c.city\nORDER BY total_units DESC\nLIMIT 3",
+   "error": null,
+   "seconds": 1.0,
+   "attempts": 1
+  },
+  {
+   "id": 111,
+   "level": "medium",
+   "ok": true,
+   "q": "How many orders took more than 7 days to deliver?",
+   "sql": "SELECT COUNT(*) AS order_count FROM orders WHERE delivery_days > 7",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1
+  },
+  {
+   "id": 112,
+   "level": "medium",
+   "ok": false,
+   "q": "Orders per quarter in 2025 (Q1 to Q4)",
+   "sql": "SELECT \n    strftime('%Y-%m', order_date) AS quarter,\n    COUNT(order_id) AS order_count\nFROM \n    orders\nWHERE \n    order_date BETWEEN '2025-01-01' AND '2025-12-31'\nGROUP BY \n    quarter\nORDER BY \n    quarter",
+   "error": null,
+   "seconds": 1.7,
+   "attempts": 1
+  },
+  {
+   "id": 113,
+   "level": "medium",
+   "ok": true,
+   "q": "Number of cancelled orders for each payment mode",
+   "sql": "SELECT payment_mode, COUNT(*) AS cancelled_order_count\nFROM orders\nWHERE status = 'Cancelled'\nGROUP BY payment_mode",
+   "error": null,
+   "seconds": 0.7,
+   "attempts": 1
+  },
+  {
+   "id": 114,
+   "level": "medium",
+   "ok": true,
+   "q": "Which employees were hired in 2024 or later? Names please.",
+   "sql": "SELECT emp_name FROM employees WHERE hire_date >= '2024-01-01'",
+   "error": null,
+   "seconds": 0.6,
+   "attempts": 1
+  },
+  {
+   "id": 115,
+   "level": "medium",
+   "ok": true,
+   "q": "Average salary in each department by name, rounded to 2 decimals",
+   "sql": "SELECT d.dept_name, ROUND(AVG(e.salary), 2) AS avg_salary\nFROM employees e\nJOIN departments d ON e.dept_id = d.dept_id\nGROUP BY d.dept_name",
+   "error": null,
+   "seconds": 1.1,
+   "attempts": 1
+  },
+  {
+   "id": 116,
+   "level": "hard",
+   "ok": true,
+   "q": "Who is our best customer by total spend (quantity times unit price)? Give the name.",
+   "sql": "SELECT c.customer_name, SUM(o.quantity * p.unit_price) AS total_spend\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nJOIN products p ON o.product_id = p.product_id\nGROUP BY c.customer_id\nORDER BY total_spend DESC\nLIMIT 1",
+   "error": null,
+   "seconds": 1.5,
+   "attempts": 1
+  },
+  {
+   "id": 117,
+   "level": "hard",
+   "ok": true,
+   "q": "Profit margin percent for each product category: (total unit price minus total cost price) divided by total unit price, weighted by quantity sold, rounded to 2 decimals",
+   "sql": "SELECT \n    p.category, \n    ROUND(SUM((p.unit_price - p.cost_price) * o.quantity) / SUM(p.unit_price * o.quantity) * 100, 2) AS profit_margin_pct\nFROM \n    orders o\nJOIN \n    products p ON o.product_id = p.product_id\nGROUP BY \n    p.category",
+   "error": null,
+   "seconds": 1.7,
+   "attempts": 1
+  },
+  {
+   "id": 118,
+   "level": "hard",
+   "ok": true,
+   "q": "How many customers ordered in both 2025 and 2026?",
+   "sql": "SELECT COUNT(DISTINCT customer_id) AS customer_count\nFROM orders\nWHERE order_date BETWEEN '2025-01-01' AND '2025-12-31'\n  AND customer_id IN (\n    SELECT customer_id\n    FROM orders\n    WHERE order_date BETWEEN '2026-01-01' AND '2026-12-31'\n  )",
+   "error": null,
+   "seconds": 2.1,
+   "attempts": 1
+  },
+  {
+   "id": 119,
+   "level": "hard",
+   "ok": true,
+   "q": "For each month of 2026, the number of returned orders",
+   "sql": "SELECT \n    strftime('%Y-%m', order_date) AS month, \n    COUNT(*) AS returned_order_count\nFROM \n    orders\nWHERE \n    order_date LIKE '2026-%' AND status = 'Returned'\nGROUP BY \n    month\nORDER BY \n    month",
+   "error": null,
+   "seconds": 1.4,
+   "attempts": 1
+  },
+  {
+   "id": 120,
+   "level": "hard",
+   "ok": true,
+   "q": "Which product category has the highest average discount percent? Just the category.",
+   "sql": "SELECT category, AVG(discount_pct) AS avg_discount\nFROM orders\nJOIN products ON orders.product_id = products.product_id\nGROUP BY category\nORDER BY avg_discount DESC\nLIMIT 1",
+   "error": null,
+   "seconds": 1.0,
+   "attempts": 1
+  },
+  {
+   "id": 121,
+   "level": "hard",
+   "ok": false,
+   "q": "List managers (employees who manage someone) and how many people report to each",
+   "sql": "SELECT e.emp_name AS manager_name, COUNT(m.emp_id) AS employee_count\nFROM employees e\nLEFT JOIN employees m ON e.emp_id = m.manager_id\nWHERE e.manager_id IS NOT NULL\nGROUP BY e.emp_id, e.emp_name",
+   "error": null,
+   "seconds": 1.2,
+   "attempts": 1
+  },
+  {
+   "id": 122,
+   "level": "hard",
+   "ok": true,
+   "q": "What share of total units sold came from the Electronics category, in percent rounded to 2 decimals?",
+   "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN category = 'Electronics' THEN quantity ELSE 0 END) / SUM(quantity), 2) AS electronics_share\nFROM orders\nJOIN products ON orders.product_id = products.product_id",
+   "error": null,
+   "seconds": 1.2,
+   "attempts": 1
+  }
+ ]
+}

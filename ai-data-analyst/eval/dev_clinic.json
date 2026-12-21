@@ -1,0 +1,187 @@
+[
+ {
+  "id": 301,
+  "level": "easy",
+  "q": "How many patients do we have?",
+  "sql": "select count(*) from patients"
+ },
+ {
+  "id": 302,
+  "level": "easy",
+  "q": "How many appointments were no-shows?",
+  "sql": "select count(*) from appointments where status='No-show'"
+ },
+ {
+  "id": 303,
+  "level": "easy",
+  "q": "Number of doctors in each specialty",
+  "sql": "select specialty, count(*) from doctors group by specialty"
+ },
+ {
+  "id": 304,
+  "level": "easy",
+  "q": "How many patients have no insurance?",
+  "sql": "select count(*) from patients where insurance is null"
+ },
+ {
+  "id": 305,
+  "level": "easy",
+  "q": "Total amount billed",
+  "sql": "select sum(amount) from bills"
+ },
+ {
+  "id": 306,
+  "level": "easy",
+  "q": "Which doctors charge the highest consultation fee?",
+  "sql": "select doctor_name from doctors where consultation_fee=(select max(consultation_fee) from doctors)"
+ },
+ {
+  "id": 307,
+  "level": "easy",
+  "q": "Patients by city",
+  "sql": "select city, count(*) from patients group by city"
+ },
+ {
+  "id": 308,
+  "level": "easy",
+  "q": "Average waiting time in minutes",
+  "sql": "select avg(wait_minutes) from appointments"
+ },
+ {
+  "id": 309,
+  "level": "medium",
+  "q": "Appointments per month in 2025",
+  "sql": "select strftime('%Y-%m', appointment_date) m, count(*) from appointments where appointment_date like '2025%' group by m order by m",
+  "ordered": true
+ },
+ {
+  "id": 310,
+  "level": "medium",
+  "q": "Total billed amount per specialty, highest first",
+  "sql": "select d.specialty, sum(b.amount) s from bills b join appointments a on a.appointment_id=b.appointment_id join doctors d on d.doctor_id=a.doctor_id group by d.specialty order by s desc",
+  "ordered": true
+ },
+ {
+  "id": 311,
+  "level": "medium",
+  "q": "How much money is still unpaid (amount minus paid amount)?",
+  "sql": "select sum(amount-paid_amount) from bills"
+ },
+ {
+  "id": 312,
+  "level": "medium",
+  "q": "No-show rate in percent for each time slot",
+  "sql": "select slot, 100.0*sum(status='No-show')/count(*) from appointments group by slot"
+ },
+ {
+  "id": 313,
+  "level": "medium",
+  "q": "Which payment mode brings in the most money (paid amount)?",
+  "sql": "select payment_mode from bills group by payment_mode order by sum(paid_amount) desc limit 1"
+ },
+ {
+  "id": 314,
+  "level": "medium",
+  "q": "How many appointments has each doctor had? Doctor names.",
+  "sql": "select d.doctor_name, count(*) from appointments a join doctors d on d.doctor_id=a.doctor_id group by d.doctor_id"
+ },
+ {
+  "id": 315,
+  "level": "medium",
+  "q": "How many patients have never booked an appointment?",
+  "sql": "select count(*) from patients where patient_id not in (select patient_id from appointments)"
+ },
+ {
+  "id": 316,
+  "level": "medium",
+  "q": "Average waiting time by specialty",
+  "sql": "select d.specialty, avg(a.wait_minutes) from appointments a join doctors d on d.doctor_id=a.doctor_id group by d.specialty"
+ },
+ {
+  "id": 317,
+  "level": "medium",
+  "q": "Appointments per quarter in 2025",
+  "sql": "select count(*) from appointments where appointment_date like '2025%' group by (cast(strftime('%m', appointment_date) as integer)+2)/3 order by (cast(strftime('%m', appointment_date) as integer)+2)/3",
+  "ordered": true
+ },
+ {
+  "id": 318,
+  "level": "medium",
+  "q": "How many bills were fully unpaid (paid amount zero)?",
+  "sql": "select count(*) from bills where paid_amount = 0"
+ },
+ {
+  "id": 319,
+  "level": "medium",
+  "q": "Number of female and male patients",
+  "sql": "select gender, count(*) from patients group by gender"
+ },
+ {
+  "id": 320,
+  "level": "medium",
+  "q": "Which insurer covers the most patients?",
+  "sql": "select insurance from patients where insurance is not null group by insurance order by count(*) desc limit 1"
+ },
+ {
+  "id": 321,
+  "level": "hard",
+  "q": "How many patients visited more than 8 times?",
+  "sql": "select count(*) from (select patient_id from appointments group by patient_id having count(*) > 8)"
+ },
+ {
+  "id": 322,
+  "level": "hard",
+  "q": "Revenue (paid amount) per doctor for doctors with more than 150 completed appointments",
+  "sql": "select d.doctor_name, sum(b.paid_amount) from bills b join appointments a on a.appointment_id=b.appointment_id join doctors d on d.doctor_id=a.doctor_id where a.doctor_id in (select doctor_id from appointments where status='Completed' group by doctor_id having count(*) > 150) group by d.doctor_id"
+ },
+ {
+  "id": 323,
+  "level": "hard",
+  "q": "Which month had the highest billed amount? YYYY-MM.",
+  "sql": "select strftime('%Y-%m', bill_date) m from bills group by m order by sum(amount) desc limit 1"
+ },
+ {
+  "id": 324,
+  "level": "hard",
+  "q": "Patients who saw doctors of at least 3 different specialties: how many?",
+  "sql": "select count(*) from (select a.patient_id from appointments a join doctors d on d.doctor_id=a.doctor_id group by a.patient_id having count(distinct d.specialty) >= 3)"
+ },
+ {
+  "id": 325,
+  "level": "hard",
+  "q": "Average age in years of patients from Bangalore, as of 2026-12-20",
+  "sql": "select avg((julianday('2026-12-20')-julianday(birth_date))/365.25) from patients where city='Bangalore'"
+ },
+ {
+  "id": 326,
+  "level": "hard",
+  "q": "Share of billed amount paid by insurance, in percent",
+  "sql": "select 100.0*sum(case when payment_mode='Insurance' then amount else 0 end)/sum(amount) from bills"
+ },
+ {
+  "id": 327,
+  "level": "hard",
+  "q": "Doctors whose average wait time is above the overall average wait time. Names.",
+  "sql": "select d.doctor_name from appointments a join doctors d on d.doctor_id=a.doctor_id group by d.doctor_id having avg(a.wait_minutes) > (select avg(wait_minutes) from appointments)"
+ },
+ {
+  "id": 328,
+  "level": "hard",
+  "q": "For each city, the number of distinct patients who had a completed appointment",
+  "sql": "select p.city, count(distinct p.patient_id) from appointments a join patients p on p.patient_id=a.patient_id where a.status='Completed' group by p.city"
+ },
+ {
+  "id": 329,
+  "level": "hard",
+  "q": "Compare appointment counts in the first half of 2025 and the first half of 2026",
+  "sql": "select sum(appointment_date between '2025-01-01' and '2025-06-30'), sum(appointment_date between '2026-01-01' and '2026-06-30') from appointments",
+  "note": "compared as two numbers in one row"
+ },
+ {
+  "id": 330,
+  "level": "hard",
+  "q": "Top 2 doctors by number of distinct patients, names and counts",
+  "sql": "select d.doctor_name, count(distinct a.patient_id) c from appointments a join doctors d on d.doctor_id=a.doctor_id group by d.doctor_id order by c desc limit 2",
+  "ordered": true
+ }
+]

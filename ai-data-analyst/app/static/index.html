@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Data Analyst</title>
+<link rel="stylesheet" href="/static/style.css?v=6">
+</head>
+<body>
+<aside class="rail">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <span>Data Analyst</span>
+  </div>
+
+  <label class="add" id="drop">
+    <input type="file" id="files" multiple accept=".csv,.tsv,.xlsx,.xls">
+    <span class="add-plus" aria-hidden="true">+</span>
+    <span><b>Add data</b><small>CSV or Excel, or drop here</small></span>
+  </label>
+  <div id="upmsg" class="note" role="status"></div>
+
+  <nav aria-label="Datasets">
+    <h2 class="eyebrow">Datasets</h2>
+    <ul id="datasets"></ul>
+  </nav>
+
+  <footer class="status" id="model" role="status"><i></i><span>Checking model…</span></footer>
+</aside>
+
+<main>
+  <section id="empty" class="welcome">
+    <p class="eyebrow">Runs entirely on this PC</p>
+    <h1>Ask your spreadsheet a question.</h1>
+    <p>Add a CSV or Excel file on the left. Each question is turned into SQL by a local model, run read-only,
+      and answered with a number or chart, the rows behind it and the query used.</p>
+  </section>
+
+  <section id="workspace" hidden>
+    <header class="top">
+      <div>
+        <h1 id="dsname"></h1>
+        <p id="dsmeta" class="sub"></p>
+      </div>
+      <div class="top-actions">
+        <button id="schemaBtn" class="quiet" type="button" aria-expanded="false">Columns</button>
+        <button id="removeBtn" class="quiet" type="button">Remove</button>
+      </div>
+    </header>
+    <div id="schemaPanel" class="schema" hidden>
+      <div id="dstables" class="chips"></div>
+      <pre id="schema"></pre>
+    </div>
+
+    <div id="thread" aria-live="polite"></div>
+
+    <div id="starter" class="starter">
+      <p class="eyebrow">Try asking</p>
+      <div id="suggest" class="suggest"></div>
+    </div>
+
+    <div class="dock">
+      <form id="askForm" class="composer">
+        <input id="q" autocomplete="off" aria-label="Your question"
+               placeholder="Ask a question about this data…">
+        <button type="button" id="micBtn" class="mic" aria-label="Ask by voice" title="Ask by voice (Ctrl+M)">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z" fill="currentColor"/><path d="M6.5 11.5a5.5 5.5 0 0 0 11 0M12 17v3.5M9 20.5h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <button id="askBtn" class="send">Ask</button>
+      </form>
+      <p id="hint" class="hint">Enter to ask · <kbd>Ctrl</kbd>+<kbd>M</kbd> to speak · follow-ups remember your last two questions</p>
+    </div>
+  </section>
+</main>
+<script src="/static/app.js?v=6"></script>
+</body>
+</html>

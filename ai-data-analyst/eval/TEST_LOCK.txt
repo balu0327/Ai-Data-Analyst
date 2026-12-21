@@ -1,0 +1,10 @@
+test_realty.json locked 2026-12-20T15:51:20+05:30 before any model run on the realty data
+sha256 7ae035ca9f58c634c35a0410cfe377db5e92e124b06b45b7411c2a289bf2a620
+
+method locked 2026-12-20T15:59:05+05:30, before the single test run:
+120db6f9f6dc385058b6b7e1419d71837ca4e4b25aa2d636f734706433083e36 *app/analyst.py
+07d4c442eb7318e6eabd5315ed0817275c014ecf9b044c22f4bb52f3319c27a4 *app/store.py
+25455ad766a1be36c40bab29ec10aff639f3461160b076ffcff4991c43164411 *app/sqlguard.py
+a68ba912860e25fec2c09c9dd90d711378fbcb0659b6adea7de22e1e9aee6598 *app/llm.py
+ec5b6645d45c75ff4fd202744b5ade4046523369a965b4cccf28262b0199932f *eval/run_eval.py
+model qwen2.5-coder-7b-instruct-q4_k_m, ADA_VOTES=1

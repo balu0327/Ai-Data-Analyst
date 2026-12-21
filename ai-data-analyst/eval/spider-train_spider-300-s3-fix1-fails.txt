@@ -1,0 +1,202 @@
+#10 [allergy_1] What are the first name and major of the students who are able to consume soy?
+  GOLD: SELECT fname , major FROM Student WHERE StuID NOT IN (SELECT StuID FROM Has_allergy WHERE Allergy = "Soy")
+  PRED: SELECT s.Fname, s.Major FROM Student s JOIN Has_Allergy ha ON s.StuID = ha.StuID WHERE ha.Allergy = 'Soy'
+
+#11 [soccer_2] What are the different types of player positions?
+  GOLD: SELECT count(DISTINCT pPos) FROM tryout
+  PRED: SELECT DISTINCT pPos AS player_position FROM Tryout
+
+#18 [customers_and_invoices] What are the the full names and ids for all customers, and how many accounts does each have?
+  GOLD: SELECT T1.customer_id , T2.customer_first_name , T2.customer_last_name , count(*) FROM Accounts AS T1 JOIN Customers AS T2 ON T1.customer_id = T2.customer_id GROUP BY T1.customer_id
+  PRED: SELECT c.customer_first_name, c.customer_middle_initial, c.customer_last_name, c.customer_id, COUNT(a.account_id) AS account_count FROM Customers c LEFT JOIN Accounts a ON c.customer_id = a.customer_id GROUP BY c.customer_id, c.customer_first_name, c.customer_middle_initial, c.customer_last_name
+
+#20 [insurance_policies] Which customer had at least 2 policies but did not file any claims? List the customer details and id.
+  GOLD: SELECT T1.customer_details , T1.customer_id FROM Customers AS T1 JOIN Customer_Policies AS T2 ON T1.Customer_id = T2.customer_id GROUP BY T1.customer_id HAVING count(*) >= 2 EXCEPT SELECT T1.customer_details , T1.customer_id FROM Customers AS T1 JOIN Customer_Policies AS T2 ON T1.Customer_id = T2.customer_id JOIN Claims AS T3 ON T2.policy_id = T3.policy_id
+  PRED: SELECT c.Customer_Details, c.Customer_ID FROM Customers c WHERE c.Customer_ID IN ( SELECT cp.Customer_ID FROM Customer_Policies cp GROUP BY cp.Customer_ID HAVING COUNT(cp.Policy_ID) >= 2 ) AND c.Customer_ID NOT IN ( SELECT s.Customer_Policy_ID FROM Settlements s )
+
+#22 [flight_4] What is the number of cities in the United States with more than 3 airports?
+  GOLD: SELECT city FROM airports WHERE country = 'United States' GROUP BY city HAVING count(*) > 3
+  PRED: SELECT COUNT(*) AS city_count FROM (SELECT city FROM airports WHERE country = 'United States' GROUP BY city HAVING COUNT(*) > 3)
+
+#24 [hospital_1] what is the name and position of the head whose department has least number of employees?
+  GOLD: SELECT T2.name , T2.position FROM department AS T1 JOIN physician AS T2 ON T1.head = T2.EmployeeID GROUP BY departmentID ORDER BY count(departmentID) LIMIT 1;
+  PRED: SELECT 'no query'
+  ERR: SQLite error: no such column: departmentid. Column departmentid is in table Department: join that table.
+
+#25 [college_1] What is the name of the department that has the largest number of students enrolled?
+  GOLD: SELECT T4.dept_name FROM CLASS AS T1 JOIN enroll AS T2 ON T1.class_code = T2.class_code JOIN course AS T3 ON T1.crs_code = T3.crs_code JOIN department AS T4 ON T3.dept_code = T4.dept_code GROUP BY T3.dept_code ORDER BY count(*) DESC LIMIT 1
+  PRED: SELECT 'no query'
+  ERR: SQLite error: no such column: e.crs_code. Column crs_code is in table CLASS, COURSE: join that table.
+
+#27 [apartment_rentals] What are the guest first name, start date, and end date of each apartment booking?
+  GOLD: SELECT T2.guest_first_name , T1.booking_start_date , T1.booking_start_date FROM Apartment_Bookings AS T1 JOIN Guests AS T2 ON T1.guest_id = T2.guest_id
+  PRED: SELECT g.guest_first_name, ab.booking_start_date, ab.booking_end_date FROM Apartment_Bookings ab JOIN Guests g ON g.guest_id = ab.guest_id
+
+#38 [soccer_1] Who are the top 3 players in terms of overall rating?
+  GOLD: SELECT DISTINCT T1.player_name FROM Player AS T1 JOIN Player_Attributes AS T2 ON T1.player_api_id = T2.player_api_id ORDER BY overall_rating DESC LIMIT 3
+  PRED: SELECT player_name, overall_rating FROM Player JOIN Player_Attributes ON Player.player_api_id = Player_Attributes.player_api_id ORDER BY overall_rating DESC LIMIT 3
+
+#42 [movie_1] What is highest rating for the most recent movie and when was it released?
+  GOLD: SELECT max(T1.stars) , T2.year FROM Rating AS T1 JOIN Movie AS T2 ON T1.mID = T2.mID WHERE T2.year = (SELECT max(YEAR) FROM Movie)
+  PRED: SELECT m.title, MAX(r.stars) AS highest_rating, m.year AS release_year FROM Movie m JOIN Rating r ON m.mID = r.mID WHERE m.year = (SELECT MAX(year) FROM Movie)
+
+#50 [college_1] How many professors are teaching class with code ACCT-211?
+  GOLD: SELECT count(DISTINCT PROF_NUM) FROM CLASS WHERE CRS_CODE = "ACCT-211"
+  PRED: SELECT 'no query'
+  ERR: SQLite error: no such column: p.prof_num. Column prof_num is in table CLASS, STUDENT: join that table.
+
+#53 [hr_1] Find the ids of the employees who does not work in those departments where some employees works whose manager id within the range 100 and 200.
+  GOLD: SELECT * FROM employees WHERE department_id NOT IN (SELECT department_id FROM departments WHERE manager_id BETWEEN 100 AND 200)
+  PRED: SELECT employee_id FROM employees WHERE department_id NOT IN (SELECT department_id FROM employees WHERE manager_id BETWEEN 100 AND 200)
+
+#55 [cre_Theme_park] Which tourist attractions do the tourists Vincent and Marcelle visit? Tell me the names of the attractions.
+  GOLD: SELECT T1.Name FROM Tourist_Attractions AS T1 JOIN VISITORS AS T2 JOIN VISITS AS T3 ON T1.Tourist_Attraction_ID = T3.Tourist_Attraction_ID AND T2.Tourist_ID = T3.Tourist_ID WHERE T2.Tourist_Details = "Vincent" INTERSECT SELECT T1.Name FROM Tourist_Attractions AS T1 JOIN VISITORS AS T2 JOIN VISITS AS T3 ON T1.Tourist_Attraction_ID = T3.Tourist_Attraction_ID AND T2.Tourist_ID = T3.Tourist_ID WHERE T2.Tourist_Details = "Marcelle"
+  PRED: SELECT T1.Name FROM Tourist_Attractions T1 JOIN Visits T2 ON T1.Tourist_Attraction_ID = T2.Tourist_Attraction_ID JOIN Visitors T3 ON T2.Tourist_ID = T3.Tourist_ID WHERE T3.Tourist_Details IN ('Vincent', 'Marcelle')
+
+#59 [match_season] Show the top 3 most common colleges of players in match seasons.
+  GOLD: SELECT College FROM match_season GROUP BY College ORDER BY count(*) DESC LIMIT 3
+  PRED: SELECT College, COUNT(*) AS College_Count FROM match_season GROUP BY College ORDER BY College_Count DESC LIMIT 3
+
+#61 [coffee_shop] Which address do not have any member with the black membership card?
+  GOLD: SELECT address FROM member EXCEPT SELECT address FROM member WHERE Membership_card = 'Black'
+  PRED: SELECT address FROM shop WHERE shop_id NOT IN (SELECT shop_id FROM happy_hour_member JOIN member ON member.member_id = happy_hour_member.member_id WHERE membership_card = 'Black')
+
+#62 [twitter_1] List the names of 5 users followed by the largest number of other users.
+  GOLD: SELECT name FROM user_profiles ORDER BY followers DESC LIMIT 5
+  PRED: SELECT name, followers FROM user_profiles ORDER BY followers DESC LIMIT 5
+
+#69 [flight_company] How many companies operates airlines in each airport?
+  GOLD: SELECT T3.id , count(*) FROM operate_company AS T1 JOIN flight AS t2 ON T1.id = T2.company_id JOIN airport AS T3 ON T2.airport_id = T3.id GROUP BY T3.id
+  PRED: SELECT a.name AS airport, COUNT(o.id) AS company_count FROM airport a JOIN operate_company o ON a.id = o.id WHERE o.Principal_activities = 'Airline' GROUP BY a.id, a.name
+
+#73 [film_rank] Which studios have an average gross of over 4500000?
+  GOLD: SELECT Studio FROM film GROUP BY Studio HAVING avg(Gross_in_dollar) >= 4500000
+  PRED: SELECT Studio, AVG(Gross_in_dollar) AS avg_gross FROM film GROUP BY Studio HAVING avg_gross > 4500000
+
+#75 [station_weather] Find the number and time of the train that goes from Chennai to Guruvayur.
+  GOLD: SELECT train_number , TIME FROM train WHERE origin = 'Chennai' AND destination = 'Guruvayur'
+  PRED: SELECT COUNT(*) AS train_count, time FROM train WHERE origin = 'Chennai' AND destination = 'Guruvayur'
+
+#83 [election] Show the delegates and the names of county they belong to.
+  GOLD: SELECT T2.Delegate , T1.County_name FROM county AS T1 JOIN election AS T2 ON T1.County_id = T2.District
+  PRED: SELECT e.Delegate, c.County_name FROM election e JOIN county c ON c.County_Id = SUBSTR(e.Counties_Represented, 1, 1)
+
+#93 [network_2] Find the name and age of all males in order of their age.
+  GOLD: SELECT name FROM Person WHERE gender = 'male' ORDER BY age
+  PRED: SELECT name, age FROM Person WHERE gender = 'male' ORDER BY age
+
+#94 [college_3] Find the first name and last name of the instructor of course that has course name
+  GOLD: SELECT T2.Fname , T2.Lname FROM COURSE AS T1 JOIN FACULTY AS T2 ON T1.Instructor = T2.FacID WHERE T1.CName = "COMPUTER LITERACY"
+  PRED: SELECT Fname, Lname FROM Faculty WHERE FacID = (SELECT Instructor FROM Course WHERE CName = 'INTRODUCTION TO COMPUTER SCIENCE')
+
+#102 [college_3] What are the last names of faculty who are part of the computer science department?
+  GOLD: SELECT T2.Lname FROM DEPARTMENT AS T1 JOIN FACULTY AS T2 ON T1.DNO = T3.DNO JOIN MEMBER_OF AS T3 ON T2.FacID = T3.FacID WHERE T1.DName = "Computer Science"
+  PRED: SELECT Fname, Lname FROM Faculty WHERE FacID IN (SELECT FacID FROM Member_of WHERE DNO = (SELECT DNO FROM Department WHERE DName = 'Computer Science'))
+
+#107 [hospital_1] Find the patient who has the most recent undergoing treatment?
+  GOLD: SELECT patient FROM undergoes ORDER BY dateundergoes LIMIT 1
+  PRED: SELECT p.name AS patient_name FROM patient p JOIN undergoes u ON p.ssn = u.patient ORDER BY u.dateundergoes DESC LIMIT 1
+
+#113 [wine_1] What are the distinct names of wines with prices higher than any wine from John Anthony winery.
+  GOLD: SELECT DISTINCT Name FROM WINE WHERE Price > (SELECT min(Price) FROM wine WHERE Winery = "John Anthony")
+  PRED: SELECT DISTINCT Name FROM WINE WHERE Price > (SELECT MAX(Price) FROM WINE WHERE Winery = 'John Anthony')
+
+#116 [apartment_rentals] What are the start date and end date of the apartment bookings made by female guests (gender code "Female")?
+  GOLD: SELECT T1.booking_start_date , T1.booking_start_date FROM Apartment_Bookings AS T1 JOIN Guests AS T2 ON T1.guest_id = T2.guest_id WHERE T2.gender_code = "Female"
+  PRED: SELECT ab.booking_start_date, ab.booking_end_date FROM Apartment_Bookings ab JOIN Guests g ON g.guest_id = ab.guest_id WHERE g.gender_code = 'Female'
+
+#117 [bike_1] What is the id of the trip that started from the station with the highest dock count?
+  GOLD: SELECT T1.id FROM trip AS T1 JOIN station AS T2 ON T1.start_station_id = T2.id ORDER BY T2.dock_count DESC LIMIT 1
+  PRED: SELECT t.id FROM trip t JOIN station s ON s.id = t.start_station_id WHERE s.dock_count = (SELECT MAX(dock_count) FROM station)
+
+#119 [hr_1] display the employee name ( first name and last name ) and hire date for all employees in the same department as Clara.
+  GOLD: SELECT first_name , last_name , hire_date FROM employees WHERE department_id = (SELECT department_id FROM employees WHERE first_name = "Clara")
+  PRED: SELECT first_name, last_name, hire_date FROM employees WHERE department_id = (SELECT department_id FROM employees WHERE first_name = 'Clara' AND last_name = 'Kochhar')
+
+#137 [student_assessment] What are the ids of the students who registered for some courses but had the least number of courses for all students?
+  GOLD: SELECT student_id FROM student_course_registrations GROUP BY student_id ORDER BY count(*) LIMIT 1
+  PRED: SELECT student_id FROM Student_Course_Registrations GROUP BY student_id HAVING COUNT(course_id) = (SELECT MIN(course_count) FROM (SELECT COUNT(course_id) AS course_count FROM Student_Course_Registrations GROUP BY student_id))
+
+#146 [soccer_2] Find the name of all students who were in the tryout sorted in alphabetic order.
+  GOLD: SELECT T1.pName FROM player AS T1 JOIN tryout AS T2 ON T1.pID = T2.pID ORDER BY T1.pName
+  PRED: SELECT DISTINCT pName FROM Player WHERE pID IN (SELECT pID FROM Tryout) ORDER BY pName
+
+#152 [county_public_safety] Show the case burden of counties in descending order of population.
+  GOLD: SELECT Case_burden FROM county_public_safety ORDER BY Population DESC
+  PRED: SELECT Name, Case_burden FROM county_public_safety ORDER BY Population DESC
+
+#163 [chinook_1] What are the titles and ids for albums containing tracks with unit price greater than 1?
+  GOLD: SELECT T1.Title , T2.AlbumID FROM ALBUM AS T1 JOIN TRACK AS T2 ON T1.AlbumId = T2.AlbumId WHERE T2.UnitPrice > 1 GROUP BY T2.AlbumID
+  PRED: SELECT DISTINCT T1.Title, T1.AlbumId FROM Album AS T1 JOIN Track AS T2 ON T1.AlbumId = T2.AlbumId WHERE T2.UnitPrice > 1
+
+#165 [driving_school] How long is the total lesson time took by the customer named Rylan Goodwin?
+  GOLD: SELECT sum(T1.lesson_time) FROM Lessons AS T1 JOIN Customers AS T2 ON T1.customer_id = T2.customer_id WHERE T2.first_name = "Rylan" AND T2.last_name = "Goodwin";
+  PRED: SELECT SUM(CASE WHEN first_name = 'Rylan' AND last_name = 'Goodwin' THEN price * lesson_time ELSE 0 END) AS total_lesson_time FROM Lessons L JOIN Customers C ON L.customer_id = C.customer_id
+
+#176 [movie_1] Return all reviewer names and movie names together in a single list.
+  GOLD: SELECT name FROM Reviewer UNION SELECT title FROM Movie
+  PRED: SELECT r.name AS reviewer_name, m.title AS movie_title FROM Reviewer r JOIN Rating ra ON r.rID = ra.rID JOIN Movie m ON m.mID = ra.mID
+
+#178 [election] Show the name of each party and the corresponding number of delegates from that party.
+  GOLD: SELECT T2.Party , COUNT(*) FROM election AS T1 JOIN party AS T2 ON T1.Party = T2.Party_ID GROUP BY T1.Party
+  PRED: SELECT p.Party, COUNT(e.Delegate) AS Delegate_count FROM election e JOIN party p ON p.Party_ID = e.Party GROUP BY p.Party
+
+#182 [inn_1] Find the number of kids staying in the rooms reserved by a person called ROY SWEAZ.
+  GOLD: SELECT kids FROM Reservations WHERE FirstName = "ROY" AND LastName = "SWEAZY";
+  PRED: SELECT Kids FROM Reservations WHERE FirstName = 'ROY' AND LastName = 'SWEAZ'
+
+#183 [loan_1] Find the average credit score of the customers who do not have any loan.
+  GOLD: SELECT avg(credit_score) FROM customer WHERE cust_id NOT IN (SELECT cust_id FROM loan)
+  PRED: SELECT AVG(credit_score) AS avg_credit_score FROM customer WHERE no_of_loans = 0
+
+#214 [college_2] What are the names of students who haven't taken any Biology courses?
+  GOLD: SELECT name FROM student WHERE id NOT IN (SELECT T1.id FROM takes AS T1 JOIN course AS T2 ON T1.course_id = T2.course_id WHERE T2.dept_name = 'Biology')
+  PRED: SELECT name FROM student WHERE id NOT IN (SELECT id FROM takes WHERE course_id IN (SELECT course_id FROM course WHERE title LIKE '%Biology%'))
+
+#216 [insurance_and_eClaims] Find the total amount claimed in the most recently created document.
+  GOLD: SELECT sum(t1.amount_claimed) FROM claim_headers AS t1 JOIN claims_documents AS t2 ON t1.claim_header_id = t2.claim_id WHERE t2.created_date = (SELECT created_date FROM claims_documents ORDER BY created_date LIMIT 1)
+  PRED: SELECT SUM(c.Amount_Claimed) AS total_amount_claimed FROM Claim_Headers c JOIN Claims_Documents d ON d.Claim_ID = c.Claim_Header_ID WHERE d.Created_Date = (SELECT MAX(Created_Date) FROM Claims_Documents)
+
+#221 [movie_1] Find the names of all reviewers who have ratings with a NULL value for the date.
+  GOLD: SELECT DISTINCT name FROM Reviewer AS T1 JOIN Rating AS T2 ON T1.rID = T2.rID WHERE ratingDate = "null"
+  PRED: SELECT r.name FROM Reviewer r JOIN Rating rr ON r.rID = rr.rID WHERE rr.ratingDate IS NULL
+
+#234 [small_bank_1] What are the names of customers who have a savings balance lower than their checking balance, and what is the total of their checking and savings balances?
+  GOLD: SELECT T1.name , T3.balance + T2.balance FROM accounts AS T1 JOIN checking AS T2 ON T1.custid = T2.custid JOIN savings AS T3 ON T1.custid = T3.custid WHERE T3.balance < T2.balance
+  PRED: SELECT a.name, c.balance AS checking_balance, s.balance AS savings_balance, (c.balance + s.balance) AS total_balance FROM accounts a JOIN checking c ON a.custid = c.custid JOIN savings s ON a.custid = s.custid WHERE s.balance < c.balance
+
+#238 [cinema] Show director with the largest number of show times in total.
+  GOLD: SELECT T2.directed_by FROM schedule AS T1 JOIN film AS T2 ON T1.film_id = T2.film_id GROUP BY T2.directed_by ORDER BY sum(T1.show_times_per_day) DESC LIMIT 1
+  PRED: SELECT f.directed_by, SUM(s.Show_times_per_day) AS total_show_times FROM film f JOIN schedule s ON f.Film_ID = s.Film_ID GROUP BY f.directed_by ORDER BY total_show_times DESC LIMIT 1
+
+#239 [party_host] Which parties have more than 20 hosts? Give me the host names for these parties.
+  GOLD: SELECT T2.Name FROM party_host AS T1 JOIN HOST AS T2 ON T1.Host_ID = T2.Host_ID JOIN party AS T3 ON T1.Party_ID = T3.Party_ID WHERE T3.Number_of_hosts > 20
+  PRED: SELECT p.Party_Theme, h.Name FROM party p JOIN party_host ph ON p.Party_ID = ph.Party_ID JOIN host h ON h.Host_ID = ph.Host_ID WHERE p.Number_of_hosts > 20
+
+#245 [coffee_shop] Which membership card has more than 5 members?
+  GOLD: SELECT Membership_card FROM member GROUP BY Membership_card HAVING count(*) > 5
+  PRED: SELECT Membership_card AS card_type, COUNT(*) AS member_count FROM member GROUP BY Membership_card HAVING COUNT(*) > 5
+
+#263 [browser_web] give me names of all compatible browsers and accelerators in the descending order of compatible year
+  GOLD: SELECT T2.name , T3.name FROM accelerator_compatible_browser AS T1 JOIN browser AS T2 ON T1.browser_id = T2.id JOIN web_client_accelerator AS T3 ON T1.accelerator_id = T3.id ORDER BY T1.compatible_since_year DESC
+  PRED: SELECT b.name AS browser, a.name AS accelerator, ac.compatible_since_year FROM accelerator_compatible_browser ac JOIN browser b ON b.id = ac.browser_id JOIN web_client_accelerator a ON a.id = ac.accelerator_id ORDER BY ac.compatible_since_year DESC
+
+#266 [twitter_1] How many followers does each user have?
+  GOLD: SELECT count(*) FROM follows
+  PRED: SELECT followers FROM user_profiles
+
+#272 [flight_4] What is the total number of routes for each country and airline in that country?
+  GOLD: SELECT T1.country , T1.name , count(*) FROM airlines AS T1 JOIN routes AS T2 ON T1.alid = T2.alid GROUP BY T1.country , T1.name
+  PRED: SELECT a.country, al.name AS airline, COUNT(r.rid) AS route_count FROM airports a JOIN routes r ON a.apid = r.dst_apid JOIN airlines al ON al.alid = r.alid GROUP BY a.country, al.name ORDER BY a.country, al.name
+
+#276 [election] Show the names of counties that have at least two delegates.
+  GOLD: SELECT T1.County_name FROM county AS T1 JOIN election AS T2 ON T1.County_id = T2.District GROUP BY T1.County_id HAVING COUNT(*) >= 2
+  PRED: SELECT c.County_name FROM county c JOIN election e ON c.Zip_code IN (SELECT TRIM(SUBSTR(Counties_Represented, 1, INSTR(Counties_Represented, ' ') - 1)) AS Zip_code FROM election) GROUP BY c.County_name HAVING COUNT(e.Delegate) >= 2
+
+#286 [hr_1] Find the ids of the departments where any manager is managing 4 or more employees.
+  GOLD: SELECT DISTINCT department_id FROM employees GROUP BY department_id , manager_id HAVING COUNT(employee_id) >= 4
+  PRED: SELECT department_id FROM employees GROUP BY department_id HAVING COUNT(*) >= 4
+
+#296 [csu_1] List the campus that have between 600 and 1000 faculty lines in year 2004.
+  GOLD: SELECT T1.campus FROM campuses AS t1 JOIN faculty AS t2 ON t1.id = t2.campus WHERE t2.faculty >= 600 AND t2.faculty <= 1000 AND T1.year = 2004
+  PRED: SELECT campus FROM campuses WHERE id IN (SELECT campus FROM faculty WHERE year = 2004 GROUP BY campus HAVING SUM(faculty) BETWEEN 600 AND 1000)

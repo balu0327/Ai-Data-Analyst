@@ -1,0 +1,437 @@
+{
+ "summary": {
+  "model": "qwen2.5-coder-7b-instruct-q4_k_m",
+  "passed": 26,
+  "total": 30,
+  "by_level": {
+   "easy": "7/8",
+   "medium": "11/12",
+   "hard": "8/10"
+  },
+  "median_seconds": 0.8,
+  "wall_seconds": 31.1,
+  "fixed_by_retry": 1
+ },
+ "results": [
+  {
+   "id": 301,
+   "level": "easy",
+   "ok": true,
+   "q": "How many patients do we have?",
+   "sql": "SELECT COUNT(*) AS patient_count FROM patients",
+   "error": null,
+   "seconds": 0.7,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 302,
+   "level": "easy",
+   "ok": true,
+   "q": "How many appointments were no-shows?",
+   "sql": "SELECT COUNT(*) AS no_show_count FROM appointments WHERE status = 'No-show'",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 303,
+   "level": "easy",
+   "ok": true,
+   "q": "Number of doctors in each specialty",
+   "sql": "SELECT specialty, COUNT(*) AS doctor_count FROM doctors GROUP BY specialty",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 304,
+   "level": "easy",
+   "ok": true,
+   "q": "How many patients have no insurance?",
+   "sql": "SELECT COUNT(*) AS patient_count FROM patients WHERE insurance IS NULL",
+   "error": null,
+   "seconds": 0.4,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 305,
+   "level": "easy",
+   "ok": true,
+   "q": "Total amount billed",
+   "sql": "SELECT SUM(amount) AS total_amount_billed FROM bills",
+   "error": null,
+   "seconds": 0.4,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 306,
+   "level": "easy",
+   "ok": false,
+   "q": "Which doctors charge the highest consultation fee?",
+   "sql": "SELECT doctor_name, consultation_fee\nFROM doctors\nORDER BY consultation_fee DESC\nLIMIT 1",
+   "error": null,
+   "seconds": 0.6,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 307,
+   "level": "easy",
+   "ok": true,
+   "q": "Patients by city",
+   "sql": "SELECT city, COUNT(*) AS patient_count FROM patients GROUP BY city ORDER BY patient_count DESC",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 308,
+   "level": "easy",
+   "ok": true,
+   "q": "Average waiting time in minutes",
+   "sql": "SELECT AVG(wait_minutes) AS average_wait_time FROM appointments WHERE wait_minutes IS NOT NULL",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 309,
+   "level": "medium",
+   "ok": true,
+   "q": "Appointments per month in 2025",
+   "sql": "SELECT strftime('%Y-%m', appointment_date) AS month, COUNT(*) AS appointment_count\nFROM appointments\nWHERE appointment_date >= '2025-01-01' AND appointment_date < '2026-01-01'\nGROUP BY month\nORDER BY month",
+   "error": null,
+   "seconds": 1.5,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 310,
+   "level": "medium",
+   "ok": true,
+   "q": "Total billed amount per specialty, highest first",
+   "sql": "SELECT d.specialty, SUM(b.amount) AS total_billed_amount\nFROM doctors d\nJOIN appointments a ON d.doctor_id = a.doctor_id\nJOIN bills b ON a.appointment_id = b.appointment_id\nGROUP BY d.specialty\nORDER BY total_billed_amount DESC",
+   "error": null,
+   "seconds": 1.5,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 311,
+   "level": "medium",
+   "ok": true,
+   "q": "How much money is still unpaid (amount minus paid amount)?",
+   "sql": "SELECT SUM(amount - paid_amount) AS unpaid_amount FROM bills",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 312,
+   "level": "medium",
+   "ok": true,
+   "q": "No-show rate in percent for each time slot",
+   "sql": "SELECT slot, CAST(COUNT(CASE WHEN status = 'No-show' THEN 1 ELSE NULL END) AS REAL) * 100 / COUNT(*) AS no_show_rate\nFROM appointments\nGROUP BY slot",
+   "error": null,
+   "seconds": 1.1,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 313,
+   "level": "medium",
+   "ok": true,
+   "q": "Which payment mode brings in the most money (paid amount)?",
+   "sql": "SELECT payment_mode, SUM(paid_amount) AS total_paid\nFROM bills\nGROUP BY payment_mode\nORDER BY total_paid DESC\nLIMIT 1",
+   "error": null,
+   "seconds": 0.8,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 314,
+   "level": "medium",
+   "ok": true,
+   "q": "How many appointments has each doctor had? Doctor names.",
+   "sql": "SELECT d.doctor_name, COUNT(a.appointment_id) AS appointment_count\nFROM doctors d\nJOIN appointments a ON d.doctor_id = a.doctor_id\nGROUP BY d.doctor_id, d.doctor_name",
+   "error": null,
+   "seconds": 1.2,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 315,
+   "level": "medium",
+   "ok": true,
+   "q": "How many patients have never booked an appointment?",
+   "sql": "SELECT COUNT(*) AS patient_count FROM patients WHERE patient_id NOT IN (SELECT patient_id FROM appointments)",
+   "error": null,
+   "seconds": 0.6,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 316,
+   "level": "medium",
+   "ok": true,
+   "q": "Average waiting time by specialty",
+   "sql": "SELECT d.specialty, AVG(a.wait_minutes) AS average_wait_time\nFROM appointments a\nJOIN doctors d ON d.doctor_id = a.doctor_id\nWHERE a.wait_minutes IS NOT NULL\nGROUP BY d.specialty\nORDER BY average_wait_time DESC",
+   "error": null,
+   "seconds": 1.3,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 317,
+   "level": "medium",
+   "ok": true,
+   "q": "Appointments per quarter in 2025",
+   "sql": "SELECT 'Q' || ((CAST(strftime('%m', appointment_date) AS INTEGER) + 2) / 3) AS quarter, COUNT(*) AS appointment_count\nFROM appointments WHERE appointment_date >= '2025-01-01' AND appointment_date < '2026-01-01' GROUP BY quarter ORDER BY quarter",
+   "error": null,
+   "seconds": 1.8,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 318,
+   "level": "medium",
+   "ok": true,
+   "q": "How many bills were fully unpaid (paid amount zero)?",
+   "sql": "SELECT COUNT(*) AS unpaid_bill_count FROM bills WHERE paid_amount = 0",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 319,
+   "level": "medium",
+   "ok": true,
+   "q": "Number of female and male patients",
+   "sql": "SELECT gender, COUNT(*) AS patient_count FROM patients GROUP BY gender",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 320,
+   "level": "medium",
+   "ok": false,
+   "q": "Which insurer covers the most patients?",
+   "sql": "SELECT insurance AS insurer, COUNT(*) AS patient_count\nFROM patients\nGROUP BY insurance\nORDER BY patient_count DESC\nLIMIT 1",
+   "error": null,
+   "seconds": 0.8,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 321,
+   "level": "hard",
+   "ok": true,
+   "q": "How many patients visited more than 8 times?",
+   "sql": "SELECT COUNT(*) AS patient_count FROM (SELECT patient_id FROM appointments GROUP BY patient_id HAVING COUNT(*) > 8)",
+   "error": null,
+   "seconds": 0.7,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 322,
+   "level": "hard",
+   "ok": true,
+   "q": "Revenue (paid amount) per doctor for doctors with more than 150 completed appointments",
+   "sql": "SELECT d.doctor_name, SUM(b.paid_amount) AS total_revenue\nFROM doctors d\nJOIN appointments a ON a.doctor_id = d.doctor_id\nJOIN bills b ON b.appointment_id = a.appointment_id\nWHERE a.status = 'Completed'\nGROUP BY d.doctor_id, d.doctor_name\nHAVING COUNT(a.appointment_id) > 150",
+   "error": null,
+   "seconds": 1.9,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 323,
+   "level": "hard",
+   "ok": true,
+   "q": "Which month had the highest billed amount? YYYY-MM.",
+   "sql": "SELECT strftime('%Y-%m', bill_date) AS month, SUM(amount) AS total_billed_amount\nFROM bills\nGROUP BY month\nORDER BY total_billed_amount DESC\nLIMIT 1",
+   "error": null,
+   "seconds": 1.0,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 324,
+   "level": "hard",
+   "ok": true,
+   "q": "Patients who saw doctors of at least 3 different specialties: how many?",
+   "sql": "SELECT COUNT(*) AS patient_count\nFROM (\n    SELECT DISTINCT p.patient_id\n    FROM patients p\n    JOIN appointments a ON a.patient_id = p.patient_id\n    JOIN doctors d ON d.doctor_id = a.doctor_id\n    GROUP BY p.patient_id\n    HAVING COUNT(DISTINCT d.specialty) >= 3\n)",
+   "error": null,
+   "seconds": 3.2,
+   "attempts": 2,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 325,
+   "level": "hard",
+   "ok": false,
+   "q": "Average age in years of patients from Bangalore, as of 2026-12-20",
+   "sql": "SELECT AVG(2026 - strftime('%Y', birth_date)) AS average_age FROM patients WHERE city = 'Bangalore'",
+   "error": null,
+   "seconds": 0.8,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 326,
+   "level": "hard",
+   "ok": false,
+   "q": "Share of billed amount paid by insurance, in percent",
+   "sql": "SELECT SUM(CASE WHEN payment_mode = 'Insurance' THEN paid_amount ELSE 0 END) * 100.0 / SUM(paid_amount) AS insurance_share\nFROM bills",
+   "error": null,
+   "seconds": 1.0,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 327,
+   "level": "hard",
+   "ok": true,
+   "q": "Doctors whose average wait time is above the overall average wait time. Names.",
+   "sql": "SELECT d.doctor_name\nFROM doctors d\nJOIN appointments a ON d.doctor_id = a.doctor_id\nGROUP BY d.doctor_id, d.doctor_name\nHAVING AVG(a.wait_minutes) > (SELECT AVG(wait_minutes) FROM appointments WHERE wait_minutes IS NOT NULL)",
+   "error": null,
+   "seconds": 1.4,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 328,
+   "level": "hard",
+   "ok": true,
+   "q": "For each city, the number of distinct patients who had a completed appointment",
+   "sql": "SELECT p.city, COUNT(DISTINCT p.patient_id) AS patient_count\nFROM patients p\nJOIN appointments a ON p.patient_id = a.patient_id\nWHERE a.status = 'Completed'\nGROUP BY p.city",
+   "error": null,
+   "seconds": 1.1,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 329,
+   "level": "hard",
+   "ok": true,
+   "q": "Compare appointment counts in the first half of 2025 and the first half of 2026",
+   "sql": "SELECT '2025' AS year, COUNT(*) AS appointment_count FROM appointments WHERE appointment_date >= '2025-01-01' AND appointment_date < '2025-07-01'\nUNION ALL\nSELECT '2026' AS year, COUNT(*) AS appointment_count FROM appointments WHERE appointment_date >= '2026-01-01' AND appointment_date < '2026-07-01'",
+   "error": null,
+   "seconds": 2.3,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 330,
+   "level": "hard",
+   "ok": true,
+   "q": "Top 2 doctors by number of distinct patients, names and counts",
+   "sql": "SELECT d.doctor_name, COUNT(DISTINCT a.patient_id) AS patient_count\nFROM doctors d\nJOIN appointments a ON d.doctor_id = a.doctor_id\nGROUP BY d.doctor_id, d.doctor_name\nORDER BY patient_count DESC\nLIMIT 2",
+   "error": null,
+   "seconds": 1.4,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  }
+ ]
+}

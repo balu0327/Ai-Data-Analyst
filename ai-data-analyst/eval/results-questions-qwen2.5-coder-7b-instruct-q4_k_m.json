@@ -1,0 +1,337 @@
+{
+ "summary": {
+  "model": "qwen2.5-coder-7b-instruct-q4_k_m",
+  "passed": 32,
+  "total": 32,
+  "by_level": {
+   "easy": "10/10",
+   "medium": "12/12",
+   "hard": "10/10"
+  },
+  "median_seconds": 0.7,
+  "wall_seconds": 28.4,
+  "fixed_by_retry": 0
+ },
+ "results": [
+  {
+   "id": 1,
+   "level": "easy",
+   "ok": true,
+   "q": "How many orders are there?",
+   "sql": "SELECT COUNT(*) AS order_count FROM orders",
+   "error": null,
+   "seconds": 0.4,
+   "attempts": 1
+  },
+  {
+   "id": 2,
+   "level": "easy",
+   "ok": true,
+   "q": "How many customers are in the Corporate segment?",
+   "sql": "SELECT COUNT(*) FROM customers WHERE segment = 'Corporate'",
+   "error": null,
+   "seconds": 0.4,
+   "attempts": 1
+  },
+  {
+   "id": 3,
+   "level": "easy",
+   "ok": true,
+   "q": "How many orders were cancelled?",
+   "sql": "SELECT COUNT(*) AS cancelled_order_count FROM orders WHERE status = 'Cancelled'",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1
+  },
+  {
+   "id": 4,
+   "level": "easy",
+   "ok": true,
+   "q": "Number of orders by payment mode",
+   "sql": "SELECT payment_mode, COUNT(order_id) AS order_count\nFROM orders\nGROUP BY payment_mode",
+   "error": null,
+   "seconds": 0.6,
+   "attempts": 1
+  },
+  {
+   "id": 5,
+   "level": "easy",
+   "ok": true,
+   "q": "What is the most expensive product by unit price? Give its name.",
+   "sql": "SELECT product_name FROM products ORDER BY unit_price DESC LIMIT 1",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1
+  },
+  {
+   "id": 6,
+   "level": "easy",
+   "ok": true,
+   "q": "How many products are in each category?",
+   "sql": "SELECT category, COUNT(*) AS product_count\nFROM products\nGROUP BY category",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1
+  },
+  {
+   "id": 7,
+   "level": "easy",
+   "ok": true,
+   "q": "What is the average salary of employees, rounded to 2 decimals?",
+   "sql": "SELECT ROUND(AVG(salary), 2) AS avg_salary FROM employees",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1
+  },
+  {
+   "id": 8,
+   "level": "easy",
+   "ok": true,
+   "q": "How many customers are from Bengaluru?",
+   "sql": "SELECT COUNT(*) FROM customers WHERE city = 'Bengaluru'",
+   "error": null,
+   "seconds": 0.4,
+   "attempts": 1
+  },
+  {
+   "id": 9,
+   "level": "easy",
+   "ok": true,
+   "q": "What is the average delivery time in days for delivered orders, rounded to 2 decimals?",
+   "sql": "SELECT AVG(delivery_days) AS avg_delivery_time\nFROM orders\nWHERE status = 'Delivered'",
+   "error": null,
+   "seconds": 0.6,
+   "attempts": 1
+  },
+  {
+   "id": 10,
+   "level": "easy",
+   "ok": true,
+   "q": "How many orders have no delivery days recorded?",
+   "sql": "SELECT COUNT(*) FROM orders WHERE delivery_days IS NULL",
+   "error": null,
+   "seconds": 0.4,
+   "attempts": 1
+  },
+  {
+   "id": 11,
+   "level": "medium",
+   "ok": true,
+   "q": "How many orders were placed each month in 2025?",
+   "sql": "SELECT strftime('%Y-%m', order_date) AS month, COUNT(order_id) AS order_count\nFROM orders\nWHERE order_date LIKE '2025-%'\nGROUP BY month\nORDER BY month",
+   "error": null,
+   "seconds": 1.1,
+   "attempts": 1
+  },
+  {
+   "id": 12,
+   "level": "medium",
+   "ok": true,
+   "q": "Total revenue (quantity times unit price) by product category, highest first",
+   "sql": "SELECT p.category, SUM(o.quantity * p.unit_price) AS total_revenue\nFROM orders o\nJOIN products p ON o.product_id = p.product_id\nGROUP BY p.category\nORDER BY total_revenue DESC",
+   "error": null,
+   "seconds": 1.1,
+   "attempts": 1
+  },
+  {
+   "id": 13,
+   "level": "medium",
+   "ok": true,
+   "q": "Top 5 products by number of units sold. Show product name and units.",
+   "sql": "SELECT p.product_name, SUM(o.quantity) AS units_sold\nFROM orders o\nJOIN products p ON o.product_id = p.product_id\nGROUP BY p.product_name\nORDER BY units_sold DESC\nLIMIT 5",
+   "error": null,
+   "seconds": 1.1,
+   "attempts": 1
+  },
+  {
+   "id": 14,
+   "level": "medium",
+   "ok": true,
+   "q": "Which city has the most customers?",
+   "sql": "SELECT city, COUNT(*) AS customer_count\nFROM customers\nGROUP BY city\nORDER BY customer_count DESC\nLIMIT 1",
+   "error": null,
+   "seconds": 0.7,
+   "attempts": 1
+  },
+  {
+   "id": 15,
+   "level": "medium",
+   "ok": true,
+   "q": "Number of employees in each department, using department names",
+   "sql": "SELECT d.dept_name, COUNT(e.emp_id) AS employee_count\nFROM departments d\nJOIN employees e ON d.dept_id = e.dept_id\nGROUP BY d.dept_name",
+   "error": null,
+   "seconds": 1.0,
+   "attempts": 1
+  },
+  {
+   "id": 16,
+   "level": "medium",
+   "ok": true,
+   "q": "Which department has no employees?",
+   "sql": "SELECT dept_name\nFROM departments\nWHERE dept_id NOT IN (SELECT dept_id FROM employees)",
+   "error": null,
+   "seconds": 0.6,
+   "attempts": 1
+  },
+  {
+   "id": 17,
+   "level": "medium",
+   "ok": true,
+   "q": "What percentage of orders were returned? Round to 2 decimals.",
+   "sql": "SELECT ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) FROM orders), 2) AS return_percentage\nFROM orders\nWHERE status = 'Returned'",
+   "error": null,
+   "seconds": 0.9,
+   "attempts": 1
+  },
+  {
+   "id": 18,
+   "level": "medium",
+   "ok": true,
+   "q": "How many customers have never placed an order?",
+   "sql": "SELECT COUNT(*) FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM orders)",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1
+  },
+  {
+   "id": 19,
+   "level": "medium",
+   "ok": true,
+   "q": "Average order quantity for each payment mode, rounded to 2 decimals",
+   "sql": "SELECT payment_mode, ROUND(AVG(quantity), 2) AS avg_quantity\nFROM orders\nGROUP BY payment_mode",
+   "error": null,
+   "seconds": 0.7,
+   "attempts": 1
+  },
+  {
+   "id": 20,
+   "level": "medium",
+   "ok": true,
+   "q": "List the names of employees who earn more than 100000",
+   "sql": "SELECT emp_name FROM employees WHERE salary > 100000",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1
+  },
+  {
+   "id": 21,
+   "level": "medium",
+   "ok": true,
+   "q": "How many orders were placed on weekends (Saturday or Sunday)?",
+   "sql": "SELECT COUNT(*) AS order_count\nFROM orders\nWHERE strftime('%w', order_date) IN ('0', '6')",
+   "error": null,
+   "seconds": 0.7,
+   "attempts": 1
+  },
+  {
+   "id": 22,
+   "level": "medium",
+   "ok": true,
+   "q": "Total units sold per customer segment",
+   "sql": "SELECT c.segment, SUM(o.quantity) AS total_units_sold\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nGROUP BY c.segment",
+   "error": null,
+   "seconds": 0.9,
+   "attempts": 1
+  },
+  {
+   "id": 23,
+   "level": "hard",
+   "ok": true,
+   "q": "Net revenue after discount (quantity times unit price times (1 - discount_pct/100)) for delivered orders only, by state, top 3 states. Round to 2 decimals.",
+   "sql": "SELECT \n    c.state, \n    ROUND(SUM(o.quantity * p.unit_price * (1 - o.discount_pct / 100)), 2) AS net_revenue\nFROM \n    orders o\nJOIN \n    customers c ON o.customer_id = c.customer_id\nJOIN \n    products p ON o.product_id = p.product_id\nWHERE \n    o.status = 'Delivered'\nGROUP BY \n    c.state\nORDER BY \n    net_revenue DESC\nLIMIT 3",
+   "error": null,
+   "seconds": 2.3,
+   "attempts": 1
+  },
+  {
+   "id": 24,
+   "level": "hard",
+   "ok": true,
+   "q": "Total profit ((unit price - cost price) times quantity) for each category, delivered orders only",
+   "sql": "SELECT \n    p.category, \n    SUM((p.unit_price - p.cost_price) * o.quantity) AS total_profit\nFROM \n    orders o\nJOIN \n    products p ON o.product_id = p.product_id\nWHERE \n    o.status = 'Delivered'\nGROUP BY \n    p.category",
+   "error": null,
+   "seconds": 1.5,
+   "attempts": 1
+  },
+  {
+   "id": 25,
+   "level": "hard",
+   "ok": true,
+   "q": "Which employees earn more than the average salary of their own department? Give names.",
+   "sql": "SELECT emp_name\nFROM employees e\nWHERE salary > (\n    SELECT AVG(salary)\n    FROM employees\n    WHERE dept_id = e.dept_id\n)",
+   "error": null,
+   "seconds": 0.9,
+   "attempts": 1
+  },
+  {
+   "id": 26,
+   "level": "hard",
+   "ok": true,
+   "q": "For each employee who has a manager, show the employee name and the manager's name",
+   "sql": "SELECT e.emp_name AS employee_name, m.emp_name AS manager_name\nFROM employees e\nJOIN employees m ON e.manager_id = m.emp_id\nWHERE e.manager_id IS NOT NULL",
+   "error": null,
+   "seconds": 1.0,
+   "attempts": 1
+  },
+  {
+   "id": 27,
+   "level": "hard",
+   "ok": true,
+   "q": "Month with the highest revenue (quantity times unit price) across all orders. Give the month as YYYY-MM.",
+   "sql": "SELECT strftime('%Y-%m', order_date) AS month, ROUND(SUM(quantity * unit_price), 2) AS total_revenue\nFROM orders\nJOIN products ON orders.product_id = products.product_id\nGROUP BY month\nORDER BY total_revenue DESC\nLIMIT 1",
+   "error": null,
+   "seconds": 1.4,
+   "attempts": 1
+  },
+  {
+   "id": 28,
+   "level": "hard",
+   "ok": true,
+   "q": "How many customers placed more than 10 orders?",
+   "sql": "SELECT COUNT(*) FROM (\n    SELECT customer_id FROM orders GROUP BY customer_id HAVING COUNT(order_id) > 10\n)",
+   "error": null,
+   "seconds": 0.7,
+   "attempts": 1
+  },
+  {
+   "id": 29,
+   "level": "hard",
+   "ok": true,
+   "q": "Return rate in percent for each category (returned orders divided by all orders of that category), rounded to 2 decimals",
+   "sql": "SELECT \n    p.category, \n    ROUND(COUNT(CASE WHEN o.status = 'Returned' THEN 1 ELSE NULL END) * 100.0 / COUNT(o.order_id), 2) AS return_rate\nFROM \n    orders o\nJOIN \n    products p ON o.product_id = p.product_id\nGROUP BY \n    p.category",
+   "error": null,
+   "seconds": 1.7,
+   "attempts": 1
+  },
+  {
+   "id": 30,
+   "level": "hard",
+   "ok": true,
+   "q": "Products that were never ordered. Give their names.",
+   "sql": "SELECT product_name \nFROM products \nWHERE product_id NOT IN (SELECT product_id FROM orders)",
+   "error": null,
+   "seconds": 0.6,
+   "attempts": 1
+  },
+  {
+   "id": 31,
+   "level": "hard",
+   "ok": true,
+   "q": "Number of orders in 2025 compared with 2026, one row per year",
+   "sql": "SELECT \n    strftime('%Y', order_date) AS year, \n    COUNT(order_id) AS order_count\nFROM \n    orders\nWHERE \n    order_date LIKE '2025%'\nGROUP BY \n    year\nUNION ALL\nSELECT \n    strftime('%Y', order_date) AS year, \n    COUNT(order_id) AS order_count\nFROM \n    orders\nWHERE \n    order_date LIKE '2026%'\nGROUP BY \n    year",
+   "error": null,
+   "seconds": 2.2,
+   "attempts": 1
+  },
+  {
+   "id": 32,
+   "level": "hard",
+   "ok": true,
+   "q": "Highest paid employee in each department: department name, employee name and salary",
+   "sql": "SELECT d.dept_name, e.emp_name, e.salary\nFROM employees e\nJOIN departments d ON e.dept_id = d.dept_id\nWHERE (e.dept_id, e.salary) IN (\n    SELECT dept_id, MAX(salary)\n    FROM employees\n    GROUP BY dept_id\n)\nORDER BY d.dept_id",
+   "error": null,
+   "seconds": 1.6,
+   "attempts": 1
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+Spider dev run lock — written 2026-12-20 18:32 BEFORE the single dev run.
+Source: Spider 1.0 (Yale, CC BY-SA 4.0), spider_data.zip from the link on yale-lily.github.io/spider, 205800266 bytes.
+Grader: github.com/taoyds/test-suite-sql-eval commit e97acc5, --etype exec on the original dev databases.
+Practice before the lock: 40 train_spider questions (seed 1), official 30/40, no tuning made from them.
+
+30d64a3fccde493226df79687aed9e4a1c0129525baf44f29c0573d914d758a4 *~/ada-data/spider/spider_data/dev.json
+0b14e99791ebc59741608e68d1d73a6dbb75556c435faa3f4dce816b90c96661 *~/ada-data/spider/spider_data/dev_gold.sql
+61bb20aa401f03164e2d7f3b16509b7b5f79cc9c943ca7bd159046df1159e2ed *~/ada-data/spider/spider_data/tables.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 *app/__init__.py
+120db6f9f6dc385058b6b7e1419d71837ca4e4b25aa2d636f734706433083e36 *app/analyst.py
+a68ba912860e25fec2c09c9dd90d711378fbcb0659b6adea7de22e1e9aee6598 *app/llm.py
+e099cb381713e00711cac731c460205e90613fd518c0da8c853d3d6d3be4ffc0 *app/main.py
+25455ad766a1be36c40bab29ec10aff639f3461160b076ffcff4991c43164411 *app/sqlguard.py
+6576890d8e58f53f1a5879368c52b4bbfd50aa2733fbaab8069155ff32d59266 *app/store.py
+1ed2364a7c0dd1ea1009e79ffad2b9f6a37e9acfc55dce1635fd462e93d1a66b *eval/run_spider.py
+ec5b6645d45c75ff4fd202744b5ade4046523369a965b4cccf28262b0199932f *eval/run_eval.py

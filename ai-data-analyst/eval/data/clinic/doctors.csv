@@ -1,0 +1,13 @@
+doctor_id,doctor_name,specialty,consultation_fee,joined_on
+1,Dr. Nikhil Shetty,Cardiology,1000,2020-01-25
+2,Dr. Manoj Kumar,Dermatology,700,2017-01-26
+3,Dr. Manoj Hegde,General Medicine,600,2021-11-19
+4,Dr. Meera Sharma,Orthopedics,900,2018-05-27
+5,Dr. Kiran Sharma,Pediatrics,700,2024-01-30
+6,Dr. Ajay Menon,Cardiology,900,2021-09-04
+7,Dr. Suresh Hegde,Dermatology,900,2023-04-15
+8,Dr. Nisha Menon,General Medicine,400,2021-12-27
+9,Dr. Aarav Shetty,Orthopedics,800,2015-09-01
+10,Dr. Diya Iyer,Pediatrics,500,2021-09-22
+11,Dr. Aarav Hegde,Cardiology,1000,2019-12-10
+12,Dr. Harish Iyer,Dermatology,900,2017-08-15

@@ -1,0 +1,717 @@
+{
+ "summary": {
+  "model": "qwen2.5-coder-7b-instruct-q4_k_m",
+  "passed": 47,
+  "total": 50,
+  "by_level": {
+   "easy": "15/15",
+   "medium": "18/20",
+   "hard": "14/15"
+  },
+  "median_seconds": 0.9,
+  "wall_seconds": 51.0,
+  "fixed_by_retry": 4
+ },
+ "results": [
+  {
+   "id": 201,
+   "level": "easy",
+   "ok": true,
+   "q": "How many leads do we have?",
+   "sql": "SELECT COUNT(*) AS lead_count FROM leads",
+   "error": null,
+   "seconds": 1.2,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 202,
+   "level": "easy",
+   "ok": true,
+   "q": "How many leads came from Facebook Ads?",
+   "sql": "SELECT COUNT(*) AS lead_count FROM leads WHERE source = 'Facebook Ads'",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 203,
+   "level": "easy",
+   "ok": true,
+   "q": "How many of our properties are villas?",
+   "sql": "SELECT COUNT(*) AS villa_count FROM properties WHERE type = 'Villa'",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 204,
+   "level": "easy",
+   "ok": true,
+   "q": "How many deals have we closed?",
+   "sql": "SELECT COUNT(*) AS closed_deals FROM deals d JOIN leads l ON d.lead_id = l.lead_id WHERE l.status = 'Won'",
+   "error": null,
+   "seconds": 1.3,
+   "attempts": 2,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 205,
+   "level": "easy",
+   "ok": true,
+   "q": "Number of leads by source",
+   "sql": "SELECT source, COUNT(*) AS lead_count FROM leads GROUP BY source",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 206,
+   "level": "easy",
+   "ok": true,
+   "q": "Which property has the highest asking price? Give the property ID.",
+   "sql": "SELECT property_id FROM properties ORDER BY asking_price DESC LIMIT 1",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 207,
+   "level": "easy",
+   "ok": true,
+   "q": "How many leads did we lose?",
+   "sql": "SELECT COUNT(*) AS lost_leads FROM leads WHERE status = 'Lost'",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 208,
+   "level": "easy",
+   "ok": true,
+   "q": "Average size in sqft of 3 BHK apartments",
+   "sql": "SELECT AVG(area_sqft) AS avg_size_sqft FROM properties WHERE bhk = 3 AND type = 'Apartment'",
+   "error": null,
+   "seconds": 0.7,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 209,
+   "level": "easy",
+   "ok": true,
+   "q": "How many properties are listed in Whitefield?",
+   "sql": "SELECT COUNT(*) AS property_count FROM properties WHERE locality = 'Whitefield'",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 210,
+   "level": "easy",
+   "ok": true,
+   "q": "How many site visits have no rating?",
+   "sql": "SELECT COUNT(*) AS no_rating_visits FROM site_visits WHERE rating IS NULL",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 211,
+   "level": "easy",
+   "ok": true,
+   "q": "What is the total value of all deals?",
+   "sql": "SELECT SUM(final_price) AS total_value FROM deals",
+   "error": null,
+   "seconds": 0.4,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 212,
+   "level": "easy",
+   "ok": true,
+   "q": "How many agents do we have?",
+   "sql": "SELECT COUNT(*) AS agent_count FROM agents",
+   "error": null,
+   "seconds": 0.3,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 213,
+   "level": "easy",
+   "ok": true,
+   "q": "Number of properties of each type",
+   "sql": "SELECT type, COUNT(*) AS property_count FROM properties GROUP BY type",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 214,
+   "level": "easy",
+   "ok": true,
+   "q": "Which locality has the most listed properties?",
+   "sql": "SELECT locality, COUNT(*) AS property_count\nFROM properties\nGROUP BY locality\nORDER BY property_count DESC\nLIMIT 1",
+   "error": null,
+   "seconds": 0.7,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 215,
+   "level": "easy",
+   "ok": true,
+   "q": "How many leads were created in 2026?",
+   "sql": "SELECT COUNT(*) AS lead_count FROM leads WHERE created >= '2026-01-01' AND created < '2027-01-01'",
+   "error": null,
+   "seconds": 1.0,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 216,
+   "level": "medium",
+   "ok": true,
+   "q": "New leads per month in 2025",
+   "sql": "SELECT strftime('%Y-%m', created) AS month, COUNT(*) AS new_leads\nFROM leads\nWHERE created >= '2025-01-01' AND created < '2026-01-01'\nGROUP BY month\nORDER BY month",
+   "error": null,
+   "seconds": 1.5,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 217,
+   "level": "medium",
+   "ok": true,
+   "q": "Average asking price in each locality, highest first",
+   "sql": "SELECT locality, AVG(asking_price) AS avg_price\nFROM properties\nGROUP BY locality\nORDER BY avg_price DESC",
+   "error": null,
+   "seconds": 0.7,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 218,
+   "level": "medium",
+   "ok": true,
+   "q": "How many deals has each agent closed? Show agent names.",
+   "sql": "SELECT a.agent_name, COUNT(d.deal_id) AS deal_count\nFROM agents a\nJOIN deals d ON a.agent_id = d.agent_id\nJOIN leads l ON d.lead_id = l.lead_id\nWHERE l.status = 'Won'\nGROUP BY a.agent_name",
+   "error": null,
+   "seconds": 2.5,
+   "attempts": 2,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 219,
+   "level": "medium",
+   "ok": true,
+   "q": "What percentage of leads did we win?",
+   "sql": "SELECT ROUND(100.0 * COUNT(CASE WHEN status = 'Won' THEN 1 ELSE NULL END) / COUNT(lead_id), 2) AS win_percentage\nFROM leads",
+   "error": null,
+   "seconds": 1.0,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 220,
+   "level": "medium",
+   "ok": true,
+   "q": "Which lead source has the best win rate (won leads as a share of that source's leads)?",
+   "sql": "SELECT source, ROUND(COUNT(CASE WHEN status = 'Won' THEN 1 ELSE NULL END) * 100.0 / COUNT(lead_id), 2) AS win_rate\nFROM leads\nGROUP BY source\nORDER BY win_rate DESC\nLIMIT 1",
+   "error": null,
+   "seconds": 1.4,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 221,
+   "level": "medium",
+   "ok": true,
+   "q": "Average site visit rating for each locality of the visited property",
+   "sql": "SELECT p.locality, AVG(sv.rating) AS avg_rating\nFROM properties p\nJOIN site_visits sv ON sv.property_id = p.property_id\nGROUP BY p.locality\nORDER BY avg_rating DESC",
+   "error": null,
+   "seconds": 1.1,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 222,
+   "level": "medium",
+   "ok": true,
+   "q": "How many leads have no agent assigned?",
+   "sql": "SELECT COUNT(*) AS lead_count FROM leads WHERE agent_id IS NULL",
+   "error": null,
+   "seconds": 0.5,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 223,
+   "level": "medium",
+   "ok": true,
+   "q": "Total commission earned on all deals (final price times commission percent)",
+   "sql": "SELECT SUM(final_price * commission_pct / 100.0) AS total_commission FROM deals",
+   "error": null,
+   "seconds": 0.6,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 224,
+   "level": "medium",
+   "ok": true,
+   "q": "Top 3 agents by total deal value, with their names",
+   "sql": "SELECT a.agent_name, SUM(d.final_price) AS total_deal_value\nFROM agents a\nJOIN deals d ON a.agent_id = d.agent_id\nGROUP BY a.agent_name\nORDER BY total_deal_value DESC\nLIMIT 3",
+   "error": null,
+   "seconds": 1.2,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 225,
+   "level": "medium",
+   "ok": false,
+   "q": "For apartments, the average price per sqft (asking price divided by area) in each locality",
+   "sql": "SELECT locality, ROUND(asking_price / area_sqft, 2) AS avg_price_per_sqft\nFROM properties\nWHERE type = 'Apartment'\nGROUP BY locality",
+   "error": null,
+   "seconds": 0.9,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 226,
+   "level": "medium",
+   "ok": true,
+   "q": "Site visits in each month of 2025",
+   "sql": "SELECT strftime('%Y-%m', visit_date) AS month, COUNT(*) AS visit_count\nFROM site_visits\nWHERE visit_date >= '2025-01-01' AND visit_date < '2026-01-01'\nGROUP BY month\nORDER BY month",
+   "error": null,
+   "seconds": 1.5,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 227,
+   "level": "medium",
+   "ok": true,
+   "q": "Which properties were visited more than 12 times? Property IDs.",
+   "sql": "SELECT property_id FROM site_visits GROUP BY property_id HAVING COUNT(*) > 12",
+   "error": null,
+   "seconds": 0.6,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 228,
+   "level": "medium",
+   "ok": true,
+   "q": "Number of leads in each status for budgets above 100 lakh",
+   "sql": "SELECT status, COUNT(*) AS lead_count\nFROM leads\nWHERE budget_lakh > 100\nGROUP BY status",
+   "error": null,
+   "seconds": 0.7,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 229,
+   "level": "medium",
+   "ok": true,
+   "q": "Average budget in lakh by lead source",
+   "sql": "SELECT source, AVG(budget_lakh) AS avg_budget_lakh\nFROM leads\nGROUP BY source",
+   "error": null,
+   "seconds": 0.6,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 230,
+   "level": "medium",
+   "ok": true,
+   "q": "Deals closed per quarter in 2025",
+   "sql": "SELECT 'Q' || ((CAST(strftime('%m', d.deal_date) AS INTEGER) + 2) / 3) AS quarter, COUNT(*) AS deal_count\nFROM deals d JOIN leads l ON d.lead_id = l.lead_id\nWHERE d.deal_date >= '2025-01-01' AND d.deal_date < '2026-01-01' AND l.status = 'Won'\nGROUP BY quarter ORDER BY quarter",
+   "error": null,
+   "seconds": 4.4,
+   "attempts": 2,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 231,
+   "level": "medium",
+   "ok": true,
+   "q": "How many properties have never had a site visit?",
+   "sql": "SELECT COUNT(*) AS property_count FROM properties WHERE property_id NOT IN (SELECT property_id FROM site_visits)",
+   "error": null,
+   "seconds": 0.6,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 232,
+   "level": "medium",
+   "ok": false,
+   "q": "On average, how far below the asking price do deals close, as a percent of asking price?",
+   "sql": "SELECT ROUND(100.0 * (AVG(final_price) - AVG(asking_price)) / AVG(asking_price), 2) AS avg_discount_pct\nFROM deals\nJOIN properties ON deals.property_id = properties.property_id",
+   "error": null,
+   "seconds": 1.2,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 233,
+   "level": "medium",
+   "ok": true,
+   "q": "Which agent joined most recently?",
+   "sql": "SELECT agent_name FROM agents ORDER BY joined DESC LIMIT 1",
+   "error": null,
+   "seconds": 0.4,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 234,
+   "level": "medium",
+   "ok": true,
+   "q": "How many leads in Negotiation does each agent have? Agent names.",
+   "sql": "SELECT a.agent_name, COUNT(l.lead_id) AS lead_count\nFROM agents a\nJOIN leads l ON l.agent_id = a.agent_id\nWHERE l.status = 'Negotiation'\nGROUP BY a.agent_name",
+   "error": null,
+   "seconds": 1.2,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 235,
+   "level": "medium",
+   "ok": true,
+   "q": "Total deal value in 2026",
+   "sql": "SELECT SUM(final_price) AS total_deal_value FROM deals WHERE deal_date LIKE '2026-%'",
+   "error": null,
+   "seconds": 0.7,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 236,
+   "level": "hard",
+   "ok": true,
+   "q": "For agents with at least 8 deals, show the agent name, number of deals and total deal value",
+   "sql": "SELECT a.agent_name, COUNT(d.deal_id) AS deal_count, SUM(d.final_price) AS total_deal_value\nFROM agents a\nJOIN deals d ON a.agent_id = d.agent_id\nGROUP BY a.agent_id, a.agent_name\nHAVING COUNT(d.deal_id) >= 8",
+   "error": null,
+   "seconds": 1.5,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 237,
+   "level": "hard",
+   "ok": false,
+   "q": "List each team lead and how many agents report to them",
+   "sql": "SELECT a.team_lead_id, COUNT(a.agent_id) AS agent_count\nFROM agents a\nGROUP BY a.team_lead_id",
+   "error": null,
+   "seconds": 0.7,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 238,
+   "level": "hard",
+   "ok": true,
+   "q": "Which agents have not closed any deal? Names.",
+   "sql": "SELECT agent_name FROM agents WHERE agent_id NOT IN (SELECT agent_id FROM deals WHERE lead_id IN (SELECT lead_id FROM leads WHERE status = 'Won'))",
+   "error": null,
+   "seconds": 1.5,
+   "attempts": 2,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 239,
+   "level": "hard",
+   "ok": true,
+   "q": "Average number of days from lead creation to deal date",
+   "sql": "SELECT AVG(julianday(d.deal_date) - julianday(l.created)) AS avg_days FROM deals d JOIN leads l ON l.lead_id = d.lead_id",
+   "error": null,
+   "seconds": 1.0,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 240,
+   "level": "hard",
+   "ok": true,
+   "q": "Which locality has the highest total deal value?",
+   "sql": "SELECT p.locality, SUM(d.final_price) AS total_deal_value\nFROM deals d\nJOIN properties p ON p.property_id = d.property_id\nGROUP BY p.locality\nORDER BY total_deal_value DESC\nLIMIT 1",
+   "error": null,
+   "seconds": 1.2,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 241,
+   "level": "hard",
+   "ok": true,
+   "q": "How many leads visited at least 2 different properties?",
+   "sql": "SELECT COUNT(*) AS lead_count FROM (SELECT lead_id FROM site_visits GROUP BY lead_id HAVING COUNT(DISTINCT property_id) > 1)",
+   "error": null,
+   "seconds": 0.9,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 242,
+   "level": "hard",
+   "ok": true,
+   "q": "Which month had the most site visits? Give it as YYYY-MM.",
+   "sql": "SELECT strftime('%Y-%m', visit_date) AS month, COUNT(*) AS visit_count\nFROM site_visits\nGROUP BY month\nORDER BY visit_count DESC\nLIMIT 1",
+   "error": null,
+   "seconds": 1.0,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 243,
+   "level": "hard",
+   "ok": true,
+   "q": "Average final deal price for each property type",
+   "sql": "SELECT p.type, AVG(d.final_price) AS avg_price\nFROM deals d\nJOIN properties p ON p.property_id = d.property_id\nGROUP BY p.type",
+   "error": null,
+   "seconds": 0.9,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 244,
+   "level": "hard",
+   "ok": true,
+   "q": "Of the site visits that got a rating, what percentage were rated 4 or 5?",
+   "sql": "SELECT ROUND(100.0 * COUNT(CASE WHEN rating IN (4, 5) THEN 1 ELSE NULL END) / COUNT(*), 2) AS percentage\nFROM site_visits\nWHERE rating IS NOT NULL",
+   "error": null,
+   "seconds": 1.2,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 245,
+   "level": "hard",
+   "ok": true,
+   "q": "How many lost leads had at least one site visit?",
+   "sql": "SELECT COUNT(DISTINCT l.lead_id) AS lost_leads_with_visits\nFROM leads l\nJOIN site_visits sv ON sv.lead_id = l.lead_id\nWHERE l.status = 'Lost'",
+   "error": null,
+   "seconds": 1.1,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 246,
+   "level": "hard",
+   "ok": true,
+   "q": "Among agents with at least 60 assigned leads, who has the highest win rate (won leads divided by assigned leads)? Name.",
+   "sql": "SELECT a.agent_name, ROUND(COUNT(CASE WHEN l.status = 'Won' THEN 1 ELSE NULL END) * 100.0 / COUNT(l.lead_id), 2) AS win_rate\nFROM agents a\nJOIN leads l ON a.agent_id = l.agent_id\nGROUP BY a.agent_id, a.agent_name\nHAVING COUNT(l.lead_id) >= 60\nORDER BY win_rate DESC\nLIMIT 1",
+   "error": null,
+   "seconds": 2.2,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 247,
+   "level": "hard",
+   "ok": true,
+   "q": "Top 5 agents by commission earned (final price times commission percent), names and amounts",
+   "sql": "SELECT a.agent_name, ROUND(SUM(d.final_price * d.commission_pct / 100.0), 2) AS total_commission\nFROM agents a\nJOIN deals d ON a.agent_id = d.agent_id\nGROUP BY a.agent_id, a.agent_name\nORDER BY total_commission DESC\nLIMIT 5",
+   "error": null,
+   "seconds": 1.7,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 248,
+   "level": "hard",
+   "ok": true,
+   "q": "How many deals closed above the property's asking price?",
+   "sql": "SELECT COUNT(*) AS deal_count FROM deals d JOIN properties p ON p.property_id = d.property_id WHERE d.final_price > p.asking_price",
+   "error": null,
+   "seconds": 0.8,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 249,
+   "level": "hard",
+   "ok": true,
+   "q": "Which lead source brought in the highest total deal value?",
+   "sql": "SELECT l.source, SUM(d.final_price) AS total_deal_value\nFROM leads l\nJOIN deals d ON l.lead_id = d.lead_id\nGROUP BY l.source\nORDER BY total_deal_value DESC\nLIMIT 1",
+   "error": null,
+   "seconds": 1.2,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": 250,
+   "level": "hard",
+   "ok": true,
+   "q": "For leads with at least one site visit, what is the average number of visits per lead?",
+   "sql": "SELECT AVG(visit_count) AS avg_visits_per_lead\nFROM (\n    SELECT lead_id, COUNT(*) AS visit_count\n    FROM site_visits\n    GROUP BY lead_id\n)",
+   "error": null,
+   "seconds": 1.0,
+   "attempts": 1,
+   "votes": {
+    "agree": 1,
+    "total": 1
+   }
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+[
+ {"id": 101, "level": "easy", "q": "how many products do we sell?", "sql": "select count(*) from products"},
+ {"id": 102, "level": "easy", "q": "How many orders were paid by UPI?", "sql": "select count(*) from orders where payment_mode='UPI'"},
+ {"id": 103, "level": "easy", "q": "What's the cheapest product?", "sql": "select product_name from products order by unit_price asc limit 1"},
+ {"id": 104, "level": "easy", "q": "How many customers signed up in 2025?", "sql": "select count(*) from customers where signup_date like '2025%'"},
+ {"id": 105, "level": "easy", "q": "Customers per state", "sql": "select state, count(*) from customers group by state"},
+ {"id": 106, "level": "easy", "q": "Total salary bill for all employees", "sql": "select sum(salary) from employees"},
+ {"id": 107, "level": "easy", "q": "How many orders had a 20% discount?", "sql": "select count(*) from orders where discount_pct=20"},
+
+ {"id": 108, "level": "medium", "q": "Which payment mode is used most often?", "sql": "select payment_mode from orders group by payment_mode order by count(*) desc limit 1"},
+ {"id": 109, "level": "medium", "q": "Average unit price per category, rounded to 2 decimals", "sql": "select category, round(avg(unit_price),2) from products group by category"},
+ {"id": 110, "level": "medium", "q": "Which 3 cities bought the most units?", "sql": "select c.city from orders o join customers c on c.customer_id=o.customer_id group by c.city order by sum(o.quantity) desc limit 3", "ordered": true},
+ {"id": 111, "level": "medium", "q": "How many orders took more than 7 days to deliver?", "sql": "select count(*) from orders where delivery_days > 7"},
+ {"id": 112, "level": "medium", "q": "Orders per quarter in 2025 (Q1 to Q4)", "sql": "select count(*) from orders where order_date like '2025%' group by (cast(strftime('%m', order_date) as integer)+2)/3 order by (cast(strftime('%m', order_date) as integer)+2)/3", "note": "only the counts are compared, so Q1 or 1 both pass", "ordered": true},
+ {"id": 113, "level": "medium", "q": "Number of cancelled orders for each payment mode", "sql": "select payment_mode, count(*) from orders where status='Cancelled' group by payment_mode"},
+ {"id": 114, "level": "medium", "q": "Which employees were hired in 2024 or later? Names please.", "sql": "select emp_name from employees where hire_date >= '2024-01-01'"},
+ {"id": 115, "level": "medium", "q": "Average salary in each department by name, rounded to 2 decimals", "sql": "select d.dept_name, round(avg(e.salary),2) from employees e join departments d on d.dept_id=e.dept_id group by d.dept_name"},
+
+ {"id": 116, "level": "hard", "q": "Who is our best customer by total spend (quantity times unit price)? Give the name.", "sql": "select c.customer_name from orders o join customers c on c.customer_id=o.customer_id join products p on p.product_id=o.product_id group by c.customer_id order by sum(o.quantity*p.unit_price) desc limit 1"},
+ {"id": 117, "level": "hard", "q": "Profit margin percent for each product category: (total unit price minus total cost price) divided by total unit price, weighted by quantity sold, rounded to 2 decimals", "sql": "select p.category, round(100.0*sum((p.unit_price-p.cost_price)*o.quantity)/sum(p.unit_price*o.quantity),2) from orders o join products p on p.product_id=o.product_id group by p.category"},
+ {"id": 118, "level": "hard", "q": "How many customers ordered in both 2025 and 2026?", "sql": "select count(*) from (select customer_id from orders group by customer_id having sum(order_date like '2025%')>0 and sum(order_date like '2026%')>0)"},
+ {"id": 119, "level": "hard", "q": "For each month of 2026, the number of returned orders", "sql": "select strftime('%Y-%m', order_date) m, count(*) from orders where status='Returned' and order_date like '2026%' group by m order by m", "ordered": true},
+ {"id": 120, "level": "hard", "q": "Which product category has the highest average discount percent? Just the category.", "sql": "select p.category from orders o join products p on p.product_id=o.product_id group by p.category order by avg(o.discount_pct) desc limit 1"},
+ {"id": 121, "level": "hard", "q": "List managers (employees who manage someone) and how many people report to each", "sql": "select m.emp_name, count(*) from employees e join employees m on m.emp_id=e.manager_id group by m.emp_id"},
+ {"id": 122, "level": "hard", "q": "What share of total units sold came from the Electronics category, in percent rounded to 2 decimals?", "sql": "select round(100.0*sum(case when p.category='Electronics' then o.quantity else 0 end)/sum(o.quantity),2) from orders o join products p on p.product_id=o.product_id"}
+]

@@ -1,0 +1,17 @@
+Spider TEST run lock — written 2026-12-20 19:33 BEFORE the single test run.
+Tuning used only train_spider.json: 300 questions (seed 2) to find failures, a different 300 (seed 3) to confirm.
+Train seed 2: 239 -> 252 / 300 official. Train seed 3 (not tuned on): 250 / 300 official.
+Changes: no extra columns rule + example, no ROUND in SQL, model context 8192 -> 16384. A self-check for extra columns was tried and removed (model could not judge it).
+Grader: taoyds/test-suite-sql-eval e97acc5, --etype exec, original test databases.
+
+ce9b3d20429b2f57f49fb3c06c83c0f73880a35cd2bdb43665c4d3ffc491761b *~/ada-data/spider/spider_data/test.json
+dd72ce4cb693f12e5551575bb6c87c0a3d1f4bb2eba046ac57e6bf382b71ad88 *~/ada-data/spider/spider_data/test_gold.sql
+7760883d07453737f70aa5ff4c21fb4e14d2a77c06a063a3c023f4905b7faee0 *~/ada-data/spider/spider_data/test_tables.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 *app/__init__.py
+b92a263d108835d2da8d2d670883c7bbb73bb3368a2645f0a856485c9c83b116 *app/analyst.py
+a68ba912860e25fec2c09c9dd90d711378fbcb0659b6adea7de22e1e9aee6598 *app/llm.py
+e099cb381713e00711cac731c460205e90613fd518c0da8c853d3d6d3be4ffc0 *app/main.py
+25455ad766a1be36c40bab29ec10aff639f3461160b076ffcff4991c43164411 *app/sqlguard.py
+6576890d8e58f53f1a5879368c52b4bbfd50aa2733fbaab8069155ff32d59266 *app/store.py
+98f8995a3b08a02acb6bbce3e926b01523c93afcedeb9e0a93e1018cd3e794f1 *eval/run_spider.py
+2e1860e1d5c2010c6a2f0196b4f3ab93ab8034b923980aa8a251e33492204ff7 *start-model.ps1
